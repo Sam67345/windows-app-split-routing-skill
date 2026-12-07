@@ -1,0 +1,9 @@
+# Other proxy and VPN clients on Windows
+
+Inspect the actual client and its on-device help or official documentation. Prefer built-in split tunneling. Some clients have an exclusion list for direct exceptions and an inclusion list for routing only selected apps. Determine whether the list applies to the app's subprocesses and to new connections only. Add only identified executables or dedicated application paths.
+
+For a Clash/Mihomo-based client with a supported rule editor, place the process match above a general match. Use `PROCESS-NAME` for an app-specific executable and `PROCESS-PATH` or a supported path pattern for bundled helpers with generic names. Select a usable remote proxy group for proxy routes. Use `DIRECT` as the catch-all when the request specifically calls for proxying only the listed apps. For an ordinary exception, preserve the previous effective policy for other apps and switch to Rule mode if needed. Use the client's own validation and reload workflow. [Mihomo routing rules](https://wiki.metacubex.one/en/config/rules/)
+
+If the client exposes only a local proxy, consider the selected app's own proxy setting or supported per-process environment/launch configuration. This can work for proxy-only use when the system proxy and TUN are already off. Confirm both layers first because they can independently capture other apps. A system proxy exclusion list typically matches hosts, and a browser's no-proxy setting still leaves TUN routing in effect. Use an alternate approach or report the limitation when a client has no suitable per-app capability.
+
+Verify a new connection from the target app with the installed client's connection table or relevant OS routing evidence. A standalone website check or the browser's public IP proves only the path used by that test and process. Inspect a non-target connection too when changing the default for other apps.

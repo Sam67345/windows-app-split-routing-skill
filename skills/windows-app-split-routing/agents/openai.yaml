@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows 应用分流"
+  short_description: "Configure Windows per-app direct or proxy routing"
+  default_prompt: "用 $windows-app-split-routing 把指定软件设为直连，或只让它走代理。"
